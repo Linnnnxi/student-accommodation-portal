@@ -1,29 +1,25 @@
 Student Accommodation Portal
 
-Technologies
+Technologies:
     Node.js
     Express
     SQLite3
-Features
+Features:
     User Registration
     User Login
     Room Booking
     Maintenance Requests
-Run
+Run:
     npm install
     node app.js
 
-Addtional
+Addtional:
     npm install bcrypt
     npm install express-session
     npm install helmet
     npm install sanitize-html
     npm install winston
 
-Branches:
-    main - Base application
-    insecure - Contains vulnerabilities
-    secure - Contains mitigations
 URLs
     Home/Login:
     <http://localhost:3000>
@@ -32,5 +28,5 @@ URLs
     Requests:
     <http://localhost:3000/requests>
 
-    DOM XSS Demo(Insecure Branch):
+    DOM XSS Demo:
     http://localhost:3000/domxss
