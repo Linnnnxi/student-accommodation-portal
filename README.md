@@ -1,9 +1,9 @@
 # Student Accommodation Portal
 
-# Overview
+## Overview
 This branch contains the secure implementation of the Student Accommodation Portal.
 
-# Application Features
+## Application Features
 - User Registration
 - User Login
 - View Accommodation Rooms
@@ -12,27 +12,27 @@ This branch contains the secure implementation of the Student Accommodation Port
 
 ## Security Controls Implemented
 
-# SQL Injection Protection
+## SQL Injection Protection
 - Parameterised SQL queries are used to prevent SQL Injection attacks.
 
-# Password Protection
+## Password Protection
 - User passwords are hashed using bcrypt before being stored in the database.
 
-# XSS Protection
+## XSS Protection
 - Stored XSS mitigated using sanitize-html.
 - DOM-Based XSS mitigated by using textContent instead of innerHTML.
 - Reflected XSS mitigated by sanitising user input before rendering.
 
-# Session Management
+## Session Management
 - User authentication sessions are managed using express-session.
 
-# Security Headers
+## Security Headers
 - Helmet is used to add HTTP security headers and improve browser security.
 
-# Logging and Monitoring
+## Logging and Monitoring
 - Winston is used to record security-relevant events such as successful and failed login attempts.
 
-# Installation
+## Installation
 Install dependencies:
 npm install
 
@@ -43,19 +43,19 @@ npm install helmet
 npm install sanitize-html
 npm install winston
 
-# Running the Application
+## Running the Application
 node app.js
 
 Application URL:
 http://localhost:3000
 
-# Main Routes
+## Main Routes
 - Login: /
 - Register: /register
 - Rooms: /rooms
 - Maintenance Request: /maintenance
 - Maintenance Requests: /requests
-# Security Testing
+## Security Testing
 The secure implementation was tested against:
 
 - SQL Injection
