@@ -53,6 +53,7 @@ app.get('/', (req, res) => {
 //register route secure
 app.post('/register', async (req, res) => {
     const { username, password, email } = req.body;
+    //validate input
     if (!username || !password || !email) {
         return res.send('All fields are required.');
     }
