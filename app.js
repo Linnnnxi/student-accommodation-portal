@@ -155,6 +155,7 @@ app.get('/requests', (req, res) => {
     db.all(`SELECT * FROM maintenance`, [], (err, rows) => {
         let html = '<h1>Maintenance Requests</h1><ul>';
         rows.forEach((request) => {
+            //sanitize the message to prevent XSS
             const cleanMessage = sanitizeHtml(request.message);
             html += `<p>${cleanMessage}</p><hr>`;
         });
