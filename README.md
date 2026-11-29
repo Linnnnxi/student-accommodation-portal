@@ -1,4 +1,4 @@
-## Student Accommodation Portal
+# Student Accommodation Portal
 
 # Overview
 This branch contains the secure implementation of the Student Accommodation Portal.
