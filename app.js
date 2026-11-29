@@ -38,7 +38,14 @@ app.use(session({
 app.use(express.urlencoded({ extended: true }));
 
 app.use(express.static('pages'));
-app.use(helmet());
+//helmet for security headers
+app.use(helmet({
+    contentSecurityPolicy: {
+        directives: {
+            defaultSrc: ["'self'"],
+        }
+    }
+}));
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'pages', 'login.html'));
 });
@@ -46,6 +53,9 @@ app.get('/', (req, res) => {
 //register route secure
 app.post('/register', async (req, res) => {
     const { username, password, email } = req.body;
+    if (!username || !password || !email) {
+        return res.send('All fields are required.');
+    }
     const hashedPassword = await bcrypt.hash(password, 10);
     db.run(`INSERT INTO users (username, email, password) VALUES (?, ?, ?)`, [username, email, hashedPassword], (err) => {
         if (err) {
@@ -60,6 +70,9 @@ app.post('/register', async (req, res) => {
 app.post('/login', (req, res) => {
     const { username, password } = req.body;
 
+    if (!username || !password) {
+        return res.send('All fields are required.');
+    }
     db.get(`SELECT * FROM users WHERE username = ?`, [username], async (err, user) => {
         if (!user) {
             return res.send('Invalid username or password.');
@@ -79,6 +92,9 @@ app.post('/login', (req, res) => {
 //maintenance route
 app.post('/maintenance', (req, res) => {
     const { message } = req.body;
+    if (!message) {
+        return res.send('Message is required.');
+    }
     db.run(`INSERT INTO maintenance (userId, message, createdAt) VALUES (?, ?, ?)`, [1, message, new Date().toISOString()], (err) => {
         if (err) {
             return res.send('Error occurred while submitting maintenance request.');
@@ -186,14 +202,20 @@ db.run(`CREATE TABLE IF NOT EXISTS rooms (
 )
 `, (err) => {
     if (!err) {
-        //rooms data
-        db.run(`INSERT INTO rooms (roomName, price, status, description) VALUES 
-        ('Room 1', 800, 'available', 'A single room with a beautiful view.'),
-        ('Room 2', 1200, 'available', 'A double room with a balcony.')
-        `);
+        //rooms are only inserted if the table is empty to avoid duplicates
+        db.get(`SELECT COUNT(*) AS count FROM rooms`, [], (err, row) => {
+            if (row.count === 0) {
+                db.run(`INSERT INTO rooms (roomName, price, status, description) VALUES 
+                ('Room 1', 800, 'available', 'A single room with a beautiful view.'),
+                ('Room 2', 1200, 'available', 'A double room with a balcony.'),
+                ('Room 3', 1000, 'available', 'A suite with a living area and kitchenette.'),
+                ('Room 4', 680, 'available', 'A luxury suite with a private terrace.'),
+                ('Room 5', 960, 'available', 'A penthouse suite with panoramic views.')
+                `);
+            }
+        });
     }
 });
-
 //Bookings table
 db.run(`CREATE TABLE IF NOT EXISTS bookings (
     bookingId INTEGER PRIMARY KEY AUTOINCREMENT,
