@@ -2,12 +2,12 @@
 
 ## Overview
 
-The is a web application developed using Node.js, Express.js and SQLite3. The application allows students to register accounts, log in, view accommodation rooms, book rooms and submit maintenance requests. This project was developed as part of a secure application programming module, showcasing vulnerable and secure coding practices.
+The Student Accommodation Portal is a web application developed using Node.js, Express.js and SQLite3. The application allows students to register accounts, log in, view accommodation rooms, book rooms and submit maintenance requests. This project was developed as part of a secure application programming module, showcasing vulnerable and secure coding practices.
 
 
 # Repository Structure
 ## Main Branch
-Contains project documentation, planning artefacts and repository information.
+Contains the baseline application, overall project documentation, configuration instruction and links to the secure and insecure implementations.
 ## Insecure Branch
 Contains intentionally introduced vulnerabilities for educational purposes:
 - SQL Injection
@@ -41,7 +41,6 @@ Contains mitigations and security controls:
 Install dependencies:
 npm install
 
-
 # Running the Project
 Switch to the appropriate branch:
 git checkout secure
@@ -58,6 +57,3 @@ The project uses:
 - GitHub Projects
 - Git Branching Strategy
 - Secure and Insecure Development Branches
-
-- Sensitive Data Exposure
-All attacks were successfully mitigated in this branch.
