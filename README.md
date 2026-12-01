@@ -3,6 +3,7 @@
 ## Overview
 
 This branch contains the intentionally vulnerable implementation of the Student Accommodation Portal.
+This branch intentionally contains security vulnerabilities for educational and testing purpose and should not be deployed in a production environment.
 
 ## Implemented Features
 
