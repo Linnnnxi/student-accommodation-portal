@@ -39,9 +39,7 @@ Run Playwright tests using:
 - Winston is used to record security-relevant events such as successful and failed login attempts.
 
 ## Installation
-Install dependencies:
 - npm install
-Install Playwright:
 - npm install -D @playwright/test
 
 Required packages:
