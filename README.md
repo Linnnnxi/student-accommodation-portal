@@ -12,6 +12,12 @@ This branch contains the secure implementation of the Student Accommodation Port
 
 ## Security Controls Implemented
 
+Automated Testing
+Playwright was used for automated functional testing.
+
+Run Playwright tests using:
+npx playwright test
+
 ## SQL Injection Protection
 - Parameterised SQL queries are used to prevent SQL Injection attacks.
 
@@ -35,6 +41,8 @@ This branch contains the secure implementation of the Student Accommodation Port
 ## Installation
 Install dependencies:
 npm install
+Install Playwright:
+npm install -D @playwright/test
 
 Required packages:
 npm install bcrypt
@@ -63,7 +71,7 @@ The secure implementation was tested against:
 - DOM-Based XSS
 - Reflected XSS
 - Sensitive Data Exposure
-All attacks were successfully mitigated in this branch.
+The required SQL Injection, XSS and Sensitive Data Exposure tests were successfully mitigated in the secure implementation.
 Related Branches
 
 - main – Base implementation
