@@ -16,7 +16,7 @@ Automated Testing
 Playwright was used for automated functional testing.
 
 Run Playwright tests using:
-npx playwright test
+- npx playwright test
 
 ## SQL Injection Protection
 - Parameterised SQL queries are used to prevent SQL Injection attacks.
@@ -40,9 +40,9 @@ npx playwright test
 
 ## Installation
 Install dependencies:
-npm install
+- npm install
 Install Playwright:
-npm install -D @playwright/test
+- npm install -D @playwright/test
 
 Required packages:
 npm install bcrypt
